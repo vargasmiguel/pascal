@@ -7,6 +7,8 @@
   "indicativo": "HJ6MVV",
   "sobre_mi": "",
   "foto": "",
+  "apoyo": "HJ6MVV es de ASOREC, la Asociación de Radioaficionados del Eje Cafetero, que apoya este proyecto.",
+  "apoyo_logo": "img/asorec.webp",
   "direccion": "",
   "repo_firmware": "https://github.com/vargasmiguel/OpenDMR",
   "repo_cps": "https://github.com/vargasmiguel/opendmr-cps",
@@ -17,6 +19,7 @@
   "en": {
     "por_que_el_nombre": "Named after Pascal, its author's Boston terrier.",
     "sobre_mi": "",
+    "apoyo": "HJ6MVV belongs to ASOREC, the amateur radio association of Colombia's Eje Cafetero region, which supports this project.",
     "manual": "https://github.com/vargasmiguel/OpenDMR/blob/complementos/docs/manual-complementos/README.en.md",
     "estado_version": "The version this page installs has not been tested on a real radio yet. The first two did work on one, without testing every feature."
   }

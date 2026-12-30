@@ -104,7 +104,7 @@ dl { margin: 0; } dl div { display: grid; grid-template-columns: 170px minmax(0,
 details { border-top: 1px solid var(--linea); } details + details { border-bottom: 1px solid var(--linea); } summary { padding: 14px 0; font-weight: 700; cursor: pointer; }
 
 footer { background: var(--fondo); border-top: 1px solid var(--linea); padding: 56px var(--lado); font-size: 16px; }
-.creditos { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 28px 48px; } .yo { display: flex; gap: 20px; align-items: center; margin-bottom: 36px; } .yo img { border-radius: 50%; object-fit: cover; width: 96px; height: 96px; }
+.creditos { display: grid; grid-template-columns: 1fr 2fr 2fr; gap: 28px 48px; } .yo { display: flex; gap: 20px; align-items: center; margin-bottom: 36px; } .yo img { flex: none; border-radius: 50%; object-fit: cover; width: 96px; height: 96px; } .apoyo img { width: 88px; height: 88px; } .apoyo p { margin: 0; }
 
 @media (max-width: 860px) {
   .arma { grid-template-columns: minmax(0, 1fr); }

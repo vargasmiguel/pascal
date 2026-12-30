@@ -19,10 +19,11 @@ En el mismo archivo:
 | `indicativo` | Quién lo hace |
 | `por_que_el_nombre` | La línea de la portada sobre el nombre. Vacía, no sale |
 | `sobre_mi`, `foto` | Tu texto y tu foto, al pie. Vacíos, no salen. La foto va en `pagina/img/`, y aquí se escribe `img/foto.jpg` |
+| `apoyo`, `apoyo_logo` | La línea y el logo de quien apoya el proyecto, al pie. Vacío, no sale |
 | `direccion` | La dirección publicada. En GitHub Pages se llena sola; escríbela solo si publicas en otro sitio |
 | `estado_version` | Qué tan probada está la versión actual. **Revísalo cada vez que salga un firmware** |
 | `manual`, `descarga`, `repo_…` | Los enlaces |
-| `en` | Los mismos textos en inglés: `por_que_el_nombre`, `sobre_mi`, `manual` y `estado_version` |
+| `en` | Los mismos textos en inglés: `por_que_el_nombre`, `sobre_mi`, `apoyo`, `manual` y `estado_version` |
 
 Los colores están al comienzo de `pagina/estilo.css`, en variables. Los textos de cada complemento están en `complementos.json`, en español y, dentro de `en`, en inglés. Los tamaños, la RAM y los iconos salen solos de los archivos `.mod`.
 
