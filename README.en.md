@@ -13,7 +13,7 @@ With [Node.js](https://nodejs.org) 18 or later, `npm start` downloads the CPS an
 ## How it stays up to date
 
 - **Firmware:** the CPS downloads whatever is on the `publicado` branch of [OpenDMR](https://github.com/vargasmiguel/OpenDMR/tree/publicado) each time the page is opened, and checks the size and SHA-256 of every file.
-- **Add-on list and CPS:** every hour GitHub Actions gets the last package and the last CPS, and publishes the page again only if something changed.
+- **Add-on list and CPS:** several times a day GitHub Actions gets the last package and the last CPS, and publishes the page again only if something changed.
 
 ## What is in it
 

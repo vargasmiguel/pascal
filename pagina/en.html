@@ -24,7 +24,7 @@
     <a href="{{manual}}">Manual</a>
   </nav>
   <a class="idioma" href="index.html" hreflang="es" lang="es" aria-label="Página en español">Español</a>
-  <a class="boton claro" href="cps/index.html?lang=en"><span class="largo">Open the&nbsp;</span>CPS</a>
+  <a class="boton claro" data-goatcounter-click="abrir-cps" data-goatcounter-title="Abrir el CPS" href="cps/index.html?lang=en"><span class="largo">Open the&nbsp;</span>CPS</a>
 </header>
 
 <main class="arma">
@@ -62,7 +62,7 @@
 <div class="cuenta" id="cuenta">
   <div class="cuenta-texto"><b id="cuantos"></b> <span id="espacio"></span>
     <div class="barra" role="meter" aria-label="Space for add-ons" aria-valuemin="0" aria-valuemax="256" id="medidor"><i></i></div></div>
-  <a class="boton principal" id="irInstalar" href="cps/index.html?lang=en#instalar">Install</a>
+  <a class="boton principal" id="irInstalar" data-goatcounter-click="instalar" data-goatcounter-title="Botón Instalar" href="cps/index.html?lang=en#instalar">Install</a>
 </div>
 
 <section class="banda panel">
@@ -106,9 +106,9 @@
     </details>
     <details>
       <summary>Would you rather do it offline?</summary>
-      <p><a href="{{descarga}}">Download the full package (.zip)</a>. It has the firmware, the add-ons and the CPS in one file that opens in Chrome.</p>
+      <p><a href="{{descarga}}" data-goatcounter-click="descargar-zip" data-goatcounter-title="Descargar el .zip">Download the full package (.zip)</a>. It has the firmware, the add-ons and the CPS in one file that opens in Chrome.</p>
     </details>
-    <p class="acciones"><a class="boton principal" href="cps/index.html?lang=en#instalar" id="irInstalar2">Open the installer</a> <a class="boton borde" href="{{manual}}">Read the manual</a></p>
+    <p class="acciones"><a class="boton principal" href="cps/index.html?lang=en#instalar" id="irInstalar2" data-goatcounter-click="instalar" data-goatcounter-title="Botón Instalar">Open the installer</a> <a class="boton borde" href="{{manual}}">Read the manual</a></p>
   </div>
 </section>
 
@@ -141,7 +141,8 @@
     {{#apoyo}}<div class="yo apoyo"><img src="{{apoyo_logo}}" alt="ASOREC badge, HK6REC" width="72" height="72" loading="lazy"><p>{{apoyo}}</p></div>{{/apoyo}}
     <div class="creditos">
       <div><h3>{{nombre}}</h3><p><span id="version">Version {{version}}, {{fecha}}</span>. By {{indicativo}}.</p>
-        <p><a href="{{repo_firmware}}/releases">All versions</a></p></div>
+        <p><a href="{{repo_firmware}}/releases">All versions</a></p>{{#contador}}
+        <p>Visits are counted with <a href="https://www.goatcounter.com">GoatCounter</a>, without cookies or data that identifies you.</p>{{/contador}}</div>
       <div><h3>Credits</h3><ul class="quien"><li><b>{{indicativo}}</b> makes {{nombre}}: the add-ons, the CPS with this look, and this page.</li><li><b>LU8HPA</b>, Pablo, made <a href="https://github.com/Pablog5395/OpenDMR">Peperina</a>, the version it starts from.</li><li><b>VA3BPF</b> / BG8AM, Junqiang Shi, made <a href="https://github.com/va3bpf/OpenDMR">OpenDMR</a>, the base of it all.</li></ul><p>{{indicativo}} maintains this project and is responsible for it. It is built on the work of VA3BPF and LU8HPA, with our thanks.</p></div>
       <div><h3>Licence</h3><p>© 2026 Junqiang Shi, VA3BPF / BG8AM. Non-commercial use, no warranty: read the <a href="paquete/licencias/OpenDMR.txt">OpenDMR licence</a> and the <a href="paquete/licencias/OpenDMR-terceros.txt">third-party ones</a>. Trade names belong to their owners.</p></div>
     </div>
@@ -151,5 +152,6 @@
 const COMPLEMENTOS = /*COMPLEMENTOS*/[];
 </script>
 <script src="arma.js"></script>
-</body>
+{{#contador}}<script src="contador.js" async data-goatcounter="https://{{contador}}.goatcounter.com/count" data-goatcounter-settings='{"path":"{{base}}en.html"}'></script>
+{{/contador}}</body>
 </html>

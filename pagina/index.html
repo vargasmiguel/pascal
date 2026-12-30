@@ -24,7 +24,7 @@
     <a href="{{manual}}">Manual</a>
   </nav>
   <a class="idioma" href="en.html" hreflang="en" lang="en" aria-label="Page in English">English</a>
-  <a class="boton claro" href="cps/index.html?lang=es"><span class="largo">Abrir el&nbsp;</span>CPS</a>
+  <a class="boton claro" data-goatcounter-click="abrir-cps" data-goatcounter-title="Abrir el CPS" href="cps/index.html?lang=es"><span class="largo">Abrir el&nbsp;</span>CPS</a>
 </header>
 
 <main class="arma">
@@ -62,7 +62,7 @@
 <div class="cuenta" id="cuenta">
   <div class="cuenta-texto"><b id="cuantos"></b> <span id="espacio"></span>
     <div class="barra" role="meter" aria-label="Espacio para complementos" aria-valuemin="0" aria-valuemax="256" id="medidor"><i></i></div></div>
-  <a class="boton principal" id="irInstalar" href="cps/index.html?lang=es#instalar">Instalar</a>
+  <a class="boton principal" id="irInstalar" data-goatcounter-click="instalar" data-goatcounter-title="Botón Instalar" href="cps/index.html?lang=es#instalar">Instalar</a>
 </div>
 
 <section class="banda panel">
@@ -106,9 +106,9 @@
     </details>
     <details>
       <summary>¿Prefieres hacerlo sin internet?</summary>
-      <p><a href="{{descarga}}">Descarga el paquete completo (.zip)</a>. Trae el firmware, los complementos y el CPS en un archivo que se abre en Chrome.</p>
+      <p><a href="{{descarga}}" data-goatcounter-click="descargar-zip" data-goatcounter-title="Descargar el .zip">Descarga el paquete completo (.zip)</a>. Trae el firmware, los complementos y el CPS en un archivo que se abre en Chrome.</p>
     </details>
-    <p class="acciones"><a class="boton principal" href="cps/index.html?lang=es#instalar" id="irInstalar2">Abrir el instalador</a> <a class="boton borde" href="{{manual}}">Leer el manual</a></p>
+    <p class="acciones"><a class="boton principal" href="cps/index.html?lang=es#instalar" id="irInstalar2" data-goatcounter-click="instalar" data-goatcounter-title="Botón Instalar">Abrir el instalador</a> <a class="boton borde" href="{{manual}}">Leer el manual</a></p>
   </div>
 </section>
 
@@ -141,7 +141,8 @@
     {{#apoyo}}<div class="yo apoyo"><img src="{{apoyo_logo}}" alt="Escudo de ASOREC, HK6REC" width="72" height="72" loading="lazy"><p>{{apoyo}}</p></div>{{/apoyo}}
     <div class="creditos">
       <div><h3>{{nombre}}</h3><p><span id="version">Versión {{version}}, del {{fecha}}</span>. Por {{indicativo}}.</p>
-        <p><a href="{{repo_firmware}}/releases">Todas las versiones</a></p></div>
+        <p><a href="{{repo_firmware}}/releases">Todas las versiones</a></p>{{#contador}}
+        <p>Las visitas se cuentan con <a href="https://www.goatcounter.com">GoatCounter</a>, sin cookies ni datos que te identifiquen.</p>{{/contador}}</div>
       <div><h3>Créditos</h3><ul class="quien"><li><b>{{indicativo}}</b> hace {{nombre}}: los complementos, el CPS con esta imagen y la página.</li><li><b>LU8HPA</b>, Pablo, hizo <a href="https://github.com/Pablog5395/OpenDMR">Peperina</a>, la versión de la que parte.</li><li><b>VA3BPF</b> / BG8AM, Junqiang Shi, hizo <a href="https://github.com/va3bpf/OpenDMR">OpenDMR</a>, la base de todo.</li></ul><p>{{indicativo}} mantiene este proyecto y es su responsable. Está hecho a partir del trabajo de VA3BPF y LU8HPA, a quienes agradecemos.</p></div>
       <div><h3>Licencia</h3><p>© 2026 Junqiang Shi, VA3BPF / BG8AM. Uso no comercial y sin garantía: lee la <a href="paquete/licencias/OpenDMR.txt">licencia de OpenDMR</a> y las de <a href="paquete/licencias/OpenDMR-terceros.txt">terceros</a>. Los nombres comerciales son de sus dueños.</p></div>
     </div>
@@ -151,5 +152,6 @@
 const COMPLEMENTOS = /*COMPLEMENTOS*/[];
 </script>
 <script src="arma.js"></script>
-</body>
+{{#contador}}<script src="contador.js" async data-goatcounter="https://{{contador}}.goatcounter.com/count" data-goatcounter-settings='{"path":"{{base}}"}'></script>
+{{/contador}}</body>
 </html>

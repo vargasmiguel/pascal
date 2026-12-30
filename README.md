@@ -20,6 +20,7 @@ En el mismo archivo:
 | `por_que_el_nombre` | La línea de la portada sobre el nombre. Vacía, no sale |
 | `sobre_mi`, `foto` | Tu texto y tu foto, al pie. Vacíos, no salen. La foto va en `pagina/img/`, y aquí se escribe `img/foto.jpg` |
 | `apoyo`, `apoyo_logo` | La línea y el logo de quien apoya el proyecto, al pie. Vacío, no sale |
+| `contador` | El código de tu sitio en [GoatCounter](https://www.goatcounter.com), para contar visitas: `pascal` si tu panel es `pascal.goatcounter.com`. Vacío, no se cuenta nada. Para no contar las tuyas, abre la página una vez con `#toggle-goatcounter` al final de la dirección |
 | `direccion` | La dirección publicada. En GitHub Pages se llena sola; escríbela solo si publicas en otro sitio |
 | `estado_version` | Qué tan probada está la versión actual. **Revísalo cada vez que salga un firmware** |
 | `manual`, `descarga`, `repo_…` | Los enlaces |
@@ -41,9 +42,9 @@ El cable solo funciona con `https` (GitHub Pages lo da) o en `localhost`, con Ch
 
 Se instala desde el primer momento: el CPS descarga lo que haya en la rama `publicado` de [OpenDMR](https://github.com/vargasmiguel/OpenDMR/tree/publicado) cada vez que alguien abre la página, y revisa cada archivo antes de usarlo.
 
-Las fichas de los complementos y el CPS se ponen al día solos: cada hora, GitHub Actions trae el último paquete y el último CPS, y publica la página otra vez solo si algo cambió. Un complemento nuevo sale con el nombre que trae su `.mod` hasta que escribas su texto en `complementos.json`.
+Las fichas de los complementos y el CPS se ponen al día solos: varias veces al día, GitHub Actions trae el último paquete y el último CPS, y publica la página otra vez solo si algo cambió. Un complemento nuevo sale con el nombre que trae su `.mod` hasta que escribas su texto en `complementos.json`.
 
-Si algo falla, queda publicada la versión anterior y GitHub te manda un correo. Si el repositorio pasa 60 días sin cambios, GitHub detiene la revisión de cada hora y avisa por correo: se vuelve a activar con un botón en **Actions**.
+Si algo falla, queda publicada la versión anterior y GitHub te manda un correo. Si el repositorio pasa 60 días sin cambios, GitHub detiene esa revisión y avisa por correo: se vuelve a activar con un botón en **Actions**.
 
 En tu Mac, `npm run actualizar` hace lo mismo.
 
@@ -57,7 +58,7 @@ En tu Mac, `npm run actualizar` hace lo mismo.
 | `paquete/` | El último paquete que trajo `npm run actualizar`: de ahí salen las fichas de los complementos y las licencias. No es lo que se instala. Se descarga solo; no está en el repositorio |
 | `construir.js` | Junta todo en `publico/` |
 | `publico/` | Lo que se publica. Se arma solo; no está en el repositorio |
-| `.github/workflows/pagina.yml` | La revisión de cada hora y la publicación |
+| `.github/workflows/pagina.yml` | La revisión automática y la publicación |
 
 ## Licencia
 

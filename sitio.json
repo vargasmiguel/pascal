@@ -9,6 +9,7 @@
   "foto": "",
   "apoyo": "HJ6MVV es de ASOREC, la Asociación de Radioaficionados del Eje Cafetero, que apoya este proyecto.",
   "apoyo_logo": "img/asorec.webp",
+  "contador": "",
   "direccion": "",
   "repo_firmware": "https://github.com/vargasmiguel/OpenDMR",
   "repo_cps": "https://github.com/vargasmiguel/opendmr-cps",

@@ -19,6 +19,9 @@ if (!fs.existsSync(en('paquete')) || !fs.existsSync(en('cps'))) { // el reposito
 
 const sitio = JSON.parse(texto(en('sitio.json')));
 sitio.direccion = (process.env.DIRECCION || sitio.direccion).replace(/\/+$/, ''); // GitHub Pages da la suya al publicar
+if (sitio.contador && !/^[a-z0-9][a-z0-9-]*$/.test(sitio.contador)) {
+    throw new Error('contador, en sitio.json, es solo el código: "pascal", no la dirección completa');
+}
 const base = sitio.direccion ? new URL(sitio.direccion + '/').pathname : '/';
 const fichas = JSON.parse(texto(en('complementos.json')));
 
