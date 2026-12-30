@@ -1,0 +1,13 @@
+/* La barra de la página web encima del CPS */
+.sitio { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 8px 18px;
+    background: #214c0b; color: #fff; }
+.sitio-marca { text-transform: uppercase; letter-spacing: .02em; color: #fff; font: 400 20px/1 titulos, system-ui, sans-serif; text-decoration: none; display: flex; align-items: center; gap: 6px; }
+.sitio-pasos { display: flex; gap: 4px; overflow-x: auto; }
+.sitio button { height: 32px; background: transparent; border-color: transparent; color: #fff; flex: none; }
+.sitio button:hover:not(:disabled) { background: #17360a; border-color: #17360a; }
+.sitio button[aria-current], .sitio button[aria-current]:hover:not(:disabled) { background: #fff; color: #17360a; border-color: #fff; }
+.sitio :focus-visible { outline: 2px solid #ff7300; outline-offset: 2px; }
+.sitio p { margin: 0; font-size: 13px; flex: 1 1 260px; }
+.sitio p.mal { background: #ff7300; color: #1a1406; padding: 6px 10px; border-radius: 6px; }
+.sitio p a { color: inherit; }
+@font-face { font-family: titulos; src: url(../fuentes/titulos.woff2) format('woff2'); }

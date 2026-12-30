@@ -1,0 +1,11 @@
+{
+  "name": "pagina-firmware",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "construir": "node construir.js",
+    "start": "node construir.js && node servidor.js",
+    "actualizar": "node actualizar.js && node construir.js"
+  }
+}

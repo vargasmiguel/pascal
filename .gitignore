@@ -1,0 +1,6 @@
+node_modules
+.DS_Store
+# se bajan y se arman solos
+publico
+paquete
+cps

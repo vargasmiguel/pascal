@@ -1,0 +1,23 @@
+{
+  "nombre": "Pascal",
+  "mascota": "img/mascota.svg",
+  "mascota_portada": "img/pascal-sentado.svg",
+  "icono": "img/icono-app.svg",
+  "por_que_el_nombre": "Lleva el nombre de Pascal, el Boston terrier de su autor.",
+  "indicativo": "HJ6MVV",
+  "sobre_mi": "",
+  "foto": "",
+  "direccion": "",
+  "repo_firmware": "https://github.com/vargasmiguel/OpenDMR",
+  "repo_cps": "https://github.com/vargasmiguel/opendmr-cps",
+  "rama": "complementos",
+  "manual": "https://github.com/vargasmiguel/OpenDMR/blob/complementos/docs/manual-complementos/README.md",
+  "descarga": "https://github.com/vargasmiguel/OpenDMR/releases/latest/download/OpenDMR-Complementos.zip",
+  "estado_version": "La versión que instala esta página todavía no se ha probado en un radio real. Las dos primeras sí funcionaron en uno, sin probar función por función.",
+  "en": {
+    "por_que_el_nombre": "Named after Pascal, its author's Boston terrier.",
+    "sobre_mi": "",
+    "manual": "https://github.com/vargasmiguel/OpenDMR/blob/complementos/docs/manual-complementos/README.en.md",
+    "estado_version": "The version this page installs has not been tested on a real radio yet. The first two did work on one, without testing every feature."
+  }
+}

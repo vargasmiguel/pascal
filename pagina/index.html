@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>{{nombre}}, firmware para el DM-32</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Firmware para el Baofeng DM-32 con complementos: elige satélites, SSTV, hotspot o juegos, e instálalos por cable desde el navegador.">
+<meta property="og:title" content="{{nombre}}, firmware para el DM-32">
+<meta property="og:description" content="Elige qué lleva tu radio e instálalo por cable desde el navegador.">
+{{#direccion}}<meta property="og:image" content="{{direccion}}/img/compartir.png">{{/direccion}}
+{{#direccion}}<link rel="alternate" hreflang="es" href="{{direccion}}/index.html"><link rel="alternate" hreflang="en" href="{{direccion}}/en.html">{{/direccion}}
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/titulos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#complementos">Ir a los complementos</a>
+<header>
+  <a class="marca" href="#inicio"><img src="{{mascota}}" alt="" width="44" height="44">{{nombre}}</a>
+  <nav aria-label="Principal">
+    <a href="#complementos">Complementos</a>
+    <a href="#instalar">Instalar</a>
+    <a href="#pruebas">Pruebas</a>
+    <a href="{{manual}}">Manual</a>
+  </nav>
+  <a class="idioma" href="en.html" hreflang="en" lang="en" aria-label="Page in English">English</a>
+  <a class="boton claro" href="cps/index.html?lang=es"><span class="largo">Abrir el&nbsp;</span>CPS</a>
+</header>
+
+<main class="arma">
+  <section class="portada" id="inicio">
+    <h1>Elige qué lleva tu DM-32</h1>
+    <p>{{nombre}} es un firmware para el <span class="junto">Baofeng DM-32</span> con complementos. Satélites, SSTV, hotspot o juegos: pones los que usas y quitas los demás, por cable y desde el navegador.</p>
+    <p class="acciones"><a class="boton principal" href="#complementos">Armar mi radio</a> <a class="boton linea" href="#instalar">Cómo se instala</a></p>
+    <p class="datos">Hecho por {{indicativo}}, sobre el trabajo de VA3BPF y LU8HPA. {{#por_que_el_nombre}}{{por_que_el_nombre}} {{/por_que_el_nombre}} Gratis, con el código a la vista y para uso no comercial.</p>
+    <img class="mascota" src="{{mascota_portada}}" alt="Pascal, un Boston terrier sentado, con arnés verde militar y un radio" width="220" height="356">
+  </section>
+
+  <aside class="radio-lado" aria-label="Radio de muestra">
+    <div class="fija"><div class="radio" id="radio">
+      <img src="img/dm32.svg" alt="Baofeng DM-32UV dibujado de frente" width="550" height="1800">
+      <div class="vidrio"><div class="pantalla" id="pantalla"></div></div>
+      <div class="teclas">
+        <button type="button" data-t="menu" aria-label="Menú: abrir" style="--x:196;--y:824;--w:70;--h:122"></button><button type="button" data-t="volver" aria-label="Volver" style="--x:440;--y:824;--w:70;--h:122"></button><button type="button" data-t="arriba" aria-label="Arriba" style="--x:320;--y:826;--w:66;--h:54"></button><button type="button" data-t="abajo" aria-label="Abajo" style="--x:320;--y:890;--w:66;--h:54"></button><button type="button" data-t="izquierda" aria-label="P1: izquierda" style="--x:278;--y:850;--w:40;--h:70"></button><button type="button" data-t="derecha" aria-label="P2: derecha" style="--x:388;--y:850;--w:40;--h:70"></button>
+        <button type="button" data-t="1" aria-label="Tecla 1" style="--x:200;--y:980;--w:90;--h:50"></button><button type="button" data-t="2" aria-label="Tecla 2" style="--x:302;--y:980;--w:102;--h:50"></button><button type="button" data-t="3" aria-label="Tecla 3" style="--x:416;--y:980;--w:90;--h:50"></button><button type="button" data-t="4" aria-label="Tecla 4" style="--x:200;--y:1046;--w:90;--h:50"></button><button type="button" data-t="5" aria-label="Tecla 5" style="--x:302;--y:1046;--w:102;--h:50"></button><button type="button" data-t="6" aria-label="Tecla 6" style="--x:416;--y:1046;--w:90;--h:50"></button><button type="button" data-t="7" aria-label="Tecla 7" style="--x:200;--y:1112;--w:90;--h:50"></button><button type="button" data-t="8" aria-label="Tecla 8" style="--x:302;--y:1112;--w:102;--h:50"></button><button type="button" data-t="9" aria-label="Tecla 9" style="--x:416;--y:1112;--w:90;--h:50"></button>
+      </div>
+    </div>
+    <p class="pie">Toca un icono o usa las teclas. Pantallas generadas en un computador, con datos inventados.</p></div>
+  </aside>
+
+  <section class="catalogo" id="complementos">
+    <h2>Arma tu radio</h2>
+    <p>Cada complemento se guarda en la memoria de datos y ocupa RAM solo mientras está abierto. Hoy los {{cantidad}} caben juntos: suman {{total_kb}} de los 256 KB disponibles.</p>
+    <div class="rapido" id="rapido" role="group" aria-label="Selección rápida"></div>
+    <div class="tema" id="tema" role="group" aria-label="Tema de la pantalla del radio"><button type="button" data-tema="noche">Pascal Noche</button><button type="button" data-tema="dia">Pascal Día</button></div>
+    <form id="lista"></form>
+    <noscript><p>El catálogo necesita JavaScript. La lista completa está en el <a href="{{manual}}">manual</a>.</p></noscript>
+    <p class="menor">Con la mayoría de los complementos abiertos, el radio sigue recibiendo. Las excepciones están anotadas en cada uno.</p>
+  </section>
+</main>
+
+<div class="cuenta" id="cuenta">
+  <div class="cuenta-texto"><b id="cuantos"></b> <span id="espacio"></span>
+    <div class="barra" role="meter" aria-label="Espacio para complementos" aria-valuemin="0" aria-valuemax="256" id="medidor"><i></i></div></div>
+  <a class="boton principal" id="irInstalar" href="cps/index.html?lang=es#instalar">Instalar</a>
+</div>
+
+<section class="banda panel">
+  <div class="dentro dos">
+    <div>
+      <h2>Siempre en el firmware</h2>
+      <p>Lo que se usa todos los días no hay que instalarlo.</p>
+    </div>
+    <dl>
+      <div><dt>Voz</dt><dd>FM, DMR, P25, NXDN, M17, D-STAR y YSF con WIRES-X</dd></div>
+      <div><dt>Mensajes</dt><dd>SMS en DMR y M17, y mensajes por APRS</dd></div>
+      <div><dt>APRS</dt><dd>Recibir, enviar y mensajes</dd></div>
+      <div><dt>A la mano</dt><dd>Scan, dual watch, GPS y radio FM</dd></div>
+      <div><dt>Temas</dt><dd>Pascal Noche y Pascal Día, los demás de fábrica y hasta ocho propios desde el CPS</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="banda" id="instalar">
+  <div class="dentro">
+    <h2>Se instala desde aquí</h2>
+    <p class="entrada">Necesitas un computador con Chrome o Edge, el cable de programación y la batería cargada. El CPS de esta página ya trae el firmware: no hay que descargar nada.</p>
+    <p class="aviso" id="navegador" hidden></p>
+    <div class="copia">
+      <div>
+        <h3>No instales sin la copia de seguridad</h3>
+        <p>La memoria de datos guarda la calibración de fábrica de tu radio. Si se pierde, la de otro radio no sirve. Copia las dos memorias y guarda los archivos en un lugar seguro: con ellos también vuelves al firmware que tenías.</p>
+        <p>Cambiar el firmware puede dejar el radio sin funcionar. Lo haces por tu cuenta y riesgo.</p>
+      </div>
+      <img src="img/cps-copias.png" width="1100" height="700" loading="lazy" alt="Página Copias y restaurar del CPS, con un botón Copiar para la flash de programa y otro para la flash de datos">
+    </div>
+    <ol class="pasos">
+      <li><h3>Conecta</h3><p>Enchufa el cable, enciende el radio, pulsa Conectar y elige el puerto.</p></li>
+      <li><h3>Haz la copia</h3><p>Flash de programa: cerca de 1 minuto. Flash de datos: unos 10. El CPS te pide apagar y encender el radio, y compara cada copia.</p></li>
+      <li><h3>Instala</h3><p>Tus complementos ya salen marcados. Pulsa el botón y no toques el cable ni apagues el radio hasta que diga «Listo».</p></li>
+      <li><h3>Ponlo en español</h3><p>En Idiomas, pulsa Escribir en la radio. Después, en el radio: Options, Language, Español.</p></li>
+    </ol>
+    <details>
+      <summary>¿Tu radio todavía tiene el firmware original de Baofeng?</summary>
+      <p>Haz la copia igual. Después, en Flasher, usa «Instalar en una radio original». Cuando arranque, sigue con los complementos.</p>
+    </details>
+    <details>
+      <summary>¿Prefieres hacerlo sin internet?</summary>
+      <p><a href="{{descarga}}">Descarga el paquete completo (.zip)</a>. Trae el firmware, los complementos y el CPS en un archivo que se abre en Chrome.</p>
+    </details>
+    <p class="acciones"><a class="boton principal" href="cps/index.html?lang=es#instalar" id="irInstalar2">Abrir el instalador</a> <a class="boton borde" href="{{manual}}">Leer el manual</a></p>
+  </div>
+</section>
+
+<section class="banda panel" id="pruebas">
+  <div class="dentro dos">
+    <div>
+      <h2>Qué está probado</h2>
+      <p>{{estado_version}}</p>
+    </div>
+    <dl>
+      <div><dt>Con un radio simulado</dt><dd>Instalar los complementos y quitarlos, actualizar desde versiones anteriores, y copiar y restaurar las dos memorias.</dd></div>
+      <div><dt>Falta probar al aire</dt><dd>Un pase de satélite, enviar y recibir SSTV, el hotspot con un servidor, ACARS y TETRA.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="banda campo">
+  <div class="dentro dos">
+    <div>
+      <h2>Haz tu propio complemento</h2>
+      <p>Es una carpeta con dos archivos en C. El ejemplo del manual cuenta las teclas que pulsas y cabe en una pantalla.</p>
+    </div>
+    <p class="acciones"><a class="boton claro" href="{{repo_firmware}}/blob/{{rama}}/docs/addons.md">Guía para desarrolladores</a> <a class="boton linea" href="{{repo_firmware}}/tree/{{rama}}">Código del firmware</a> <a class="boton linea" href="{{repo_cps}}/tree/{{rama}}">Código del CPS</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="dentro">
+    {{#sobre_mi}}<div class="yo">{{#foto}}<img src="{{foto}}" alt="{{indicativo}}" width="96" height="96">{{/foto}}<p>{{sobre_mi}}</p></div>{{/sobre_mi}}
+    <div class="creditos">
+      <div><h3>{{nombre}}</h3><p><span id="version">Versión {{version}}, del {{fecha}}</span>. Por {{indicativo}}.</p>
+        <p><a href="{{repo_firmware}}/releases">Todas las versiones</a></p></div>
+      <div><h3>Créditos</h3><ul class="quien"><li><b>{{indicativo}}</b> hace {{nombre}}: los complementos, el CPS con esta imagen y la página.</li><li><b>LU8HPA</b>, Pablo, hizo <a href="https://github.com/Pablog5395/OpenDMR">Peperina</a>, la versión de la que parte.</li><li><b>VA3BPF</b> / BG8AM, Junqiang Shi, hizo <a href="https://github.com/va3bpf/OpenDMR">OpenDMR</a>, la base de todo.</li></ul><p>{{indicativo}} mantiene este proyecto y es su responsable. Está hecho a partir del trabajo de VA3BPF y LU8HPA, a quienes agradecemos.</p></div>
+      <div><h3>Licencia</h3><p>© 2026 Junqiang Shi, VA3BPF / BG8AM. Uso no comercial y sin garantía: lee la <a href="paquete/licencias/OpenDMR.txt">licencia de OpenDMR</a> y las de <a href="paquete/licencias/OpenDMR-terceros.txt">terceros</a>. Los nombres comerciales son de sus dueños.</p></div>
+    </div>
+  </div>
+</footer>
+<script>
+const COMPLEMENTOS = /*COMPLEMENTOS*/[];
+</script>
+<script src="arma.js"></script>
+</body>
+</html>

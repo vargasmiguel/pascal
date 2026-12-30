@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>{{nombre}}, firmware for the DM-32</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Firmware for the Baofeng DM-32 with add-ons: choose satellites, SSTV, hotspot or games, and install them over the cable from your browser.">
+<meta property="og:title" content="{{nombre}}, firmware for the DM-32">
+<meta property="og:description" content="Choose what your radio carries and install it over the cable from your browser.">
+{{#direccion}}<meta property="og:image" content="{{direccion}}/img/en/compartir.png">{{/direccion}}
+{{#direccion}}<link rel="alternate" hreflang="es" href="{{direccion}}/index.html"><link rel="alternate" hreflang="en" href="{{direccion}}/en.html">{{/direccion}}
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/titulos.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#complementos">Skip to the add-ons</a>
+<header>
+  <a class="marca" href="#inicio"><img src="{{mascota}}" alt="" width="44" height="44">{{nombre}}</a>
+  <nav aria-label="Main">
+    <a href="#complementos">Add-ons</a>
+    <a href="#instalar">Install</a>
+    <a href="#pruebas">Testing</a>
+    <a href="{{manual}}">Manual</a>
+  </nav>
+  <a class="idioma" href="index.html" hreflang="es" lang="es" aria-label="Página en español">Español</a>
+  <a class="boton claro" href="cps/index.html?lang=en"><span class="largo">Open the&nbsp;</span>CPS</a>
+</header>
+
+<main class="arma">
+  <section class="portada" id="inicio">
+    <h1>Choose what your DM-32 carries</h1>
+    <p>{{nombre}} is firmware for the <span class="junto">Baofeng DM-32</span> with add-ons. Satellites, SSTV, hotspot or games: add the ones you use and remove the rest, over the cable and from your browser.</p>
+    <p class="acciones"><a class="boton principal" href="#complementos">Build my radio</a> <a class="boton linea" href="#instalar">How to install</a></p>
+    <p class="datos">Made by {{indicativo}}, on the work of VA3BPF and LU8HPA. {{#por_que_el_nombre}}{{por_que_el_nombre}} {{/por_que_el_nombre}} Free, with its source code open to read, for non-commercial use.</p>
+    <img class="mascota" src="{{mascota_portada}}" alt="Pascal, a Boston terrier sitting, with a military green harness and a radio" width="220" height="356">
+  </section>
+
+  <aside class="radio-lado" aria-label="Sample radio">
+    <div class="fija"><div class="radio" id="radio">
+      <img src="img/dm32.svg" alt="Front drawing of a Baofeng DM-32UV" width="550" height="1800">
+      <div class="vidrio"><div class="pantalla" id="pantalla"></div></div>
+      <div class="teclas">
+        <button type="button" data-t="menu" aria-label="Menu: open" style="--x:196;--y:824;--w:70;--h:122"></button><button type="button" data-t="volver" aria-label="Back" style="--x:440;--y:824;--w:70;--h:122"></button><button type="button" data-t="arriba" aria-label="Up" style="--x:320;--y:826;--w:66;--h:54"></button><button type="button" data-t="abajo" aria-label="Down" style="--x:320;--y:890;--w:66;--h:54"></button><button type="button" data-t="izquierda" aria-label="P1: left" style="--x:278;--y:850;--w:40;--h:70"></button><button type="button" data-t="derecha" aria-label="P2: right" style="--x:388;--y:850;--w:40;--h:70"></button>
+        <button type="button" data-t="1" aria-label="Key 1" style="--x:200;--y:980;--w:90;--h:50"></button><button type="button" data-t="2" aria-label="Key 2" style="--x:302;--y:980;--w:102;--h:50"></button><button type="button" data-t="3" aria-label="Key 3" style="--x:416;--y:980;--w:90;--h:50"></button><button type="button" data-t="4" aria-label="Key 4" style="--x:200;--y:1046;--w:90;--h:50"></button><button type="button" data-t="5" aria-label="Key 5" style="--x:302;--y:1046;--w:102;--h:50"></button><button type="button" data-t="6" aria-label="Key 6" style="--x:416;--y:1046;--w:90;--h:50"></button><button type="button" data-t="7" aria-label="Key 7" style="--x:200;--y:1112;--w:90;--h:50"></button><button type="button" data-t="8" aria-label="Key 8" style="--x:302;--y:1112;--w:102;--h:50"></button><button type="button" data-t="9" aria-label="Key 9" style="--x:416;--y:1112;--w:90;--h:50"></button>
+      </div>
+    </div>
+    <p class="pie">Tap an icon or use the keys. Screens rendered on a computer, with made-up data.</p></div>
+  </aside>
+
+  <section class="catalogo" id="complementos">
+    <h2>Build your radio</h2>
+    <p>Each add-on is stored in the data flash and takes RAM only while it is open. Today all {{cantidad}} fit together: they add up to {{total_kb}} of the 256 KB available.</p>
+    <div class="rapido" id="rapido" role="group" aria-label="Quick selection"></div>
+    <div class="tema" id="tema" role="group" aria-label="Theme of the radio screen"><button type="button" data-tema="noche">Pascal Noche</button><button type="button" data-tema="dia">Pascal Día</button></div>
+    <form id="lista"></form>
+    <noscript><p>The catalogue needs JavaScript. The full list is in the <a href="{{manual}}">manual</a>.</p></noscript>
+    <p class="menor">With most add-ons open, the radio keeps receiving. The exceptions are noted on each one.</p>
+  </section>
+</main>
+
+<div class="cuenta" id="cuenta">
+  <div class="cuenta-texto"><b id="cuantos"></b> <span id="espacio"></span>
+    <div class="barra" role="meter" aria-label="Space for add-ons" aria-valuemin="0" aria-valuemax="256" id="medidor"><i></i></div></div>
+  <a class="boton principal" id="irInstalar" href="cps/index.html?lang=en#instalar">Install</a>
+</div>
+
+<section class="banda panel">
+  <div class="dentro dos">
+    <div>
+      <h2>Always in the firmware</h2>
+      <p>What you use every day needs no installing.</p>
+    </div>
+    <dl>
+      <div><dt>Voice</dt><dd>FM, DMR, P25, NXDN, M17, D-STAR, and YSF with WIRES-X</dd></div>
+      <div><dt>Messages</dt><dd>SMS on DMR and M17, and messages over APRS</dd></div>
+      <div><dt>APRS</dt><dd>Receive, send and messages</dd></div>
+      <div><dt>At hand</dt><dd>Scan, dual watch, GPS and FM radio</dd></div>
+      <div><dt>Themes</dt><dd>Pascal Noche (night) and Pascal Día (day), the other built-in ones, and up to eight of your own from the CPS</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="banda" id="instalar">
+  <div class="dentro">
+    <h2>Install it from here</h2>
+    <p class="entrada">You need a computer with Chrome or Edge, the programming cable and a charged battery. The CPS on this page already carries the firmware: there is nothing to download.</p>
+    <p class="aviso" id="navegador" hidden></p>
+    <div class="copia">
+      <div>
+        <h3>Do not install without a backup</h3>
+        <p>The data flash holds your radio's factory calibration. If it is lost, another radio's will not do. Back up both memories and keep the files somewhere safe: they also take you back to the firmware you had.</p>
+        <p>Changing the firmware can leave the radio not working. You do it at your own risk.</p>
+      </div>
+      <img src="img/en/cps-copias.png" width="1100" height="700" loading="lazy" alt="Backup and restore page of the CPS, with one backup button for the program flash and another for the data flash">
+    </div>
+    <ol class="pasos">
+      <li><h3>Connect</h3><p>Plug in the cable, turn the radio on, press Connect and choose the port.</p></li>
+      <li><h3>Back up</h3><p>Program flash: about 1 minute. Data flash: about 10. The CPS asks you to turn the radio off and on, and checks each backup.</p></li>
+      <li><h3>Install</h3><p>Your add-ons are already ticked. Press the button, and do not touch the cable or turn the radio off until it says “Done”.</p></li>
+      <li><h3>Choose the language</h3><p>The menus start in English. For Spanish, go to Languages and press Write to the radio. Then, on the radio: Options, Language, Español.</p></li>
+    </ol>
+    <details>
+      <summary>Does your radio still have the original Baofeng firmware?</summary>
+      <p>Back it up all the same. Then, in Flasher, use “Install on a stock radio”. Once it starts, go on with the add-ons.</p>
+    </details>
+    <details>
+      <summary>Would you rather do it offline?</summary>
+      <p><a href="{{descarga}}">Download the full package (.zip)</a>. It has the firmware, the add-ons and the CPS in one file that opens in Chrome.</p>
+    </details>
+    <p class="acciones"><a class="boton principal" href="cps/index.html?lang=en#instalar" id="irInstalar2">Open the installer</a> <a class="boton borde" href="{{manual}}">Read the manual</a></p>
+  </div>
+</section>
+
+<section class="banda panel" id="pruebas">
+  <div class="dentro dos">
+    <div>
+      <h2>What has been tested</h2>
+      <p>{{estado_version}}</p>
+    </div>
+    <dl>
+      <div><dt>On a simulated radio</dt><dd>Installing and removing add-ons, updating from earlier versions, and backing up and restoring both memories.</dd></div>
+      <div><dt>Still to test on the air</dt><dd>A satellite pass, sending and receiving SSTV, the hotspot with a server, ACARS and TETRA.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="banda campo">
+  <div class="dentro dos">
+    <div>
+      <h2>Make your own add-on</h2>
+      <p>It is a folder with two C files. The example in the manual counts the keys you press and fits on one screen.</p>
+    </div>
+    <p class="acciones"><a class="boton claro" href="{{repo_firmware}}/blob/{{rama}}/docs/addons.md">Developer guide</a> <a class="boton linea" href="{{repo_firmware}}/tree/{{rama}}">Firmware source</a> <a class="boton linea" href="{{repo_cps}}/tree/{{rama}}">CPS source</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="dentro">
+    {{#sobre_mi}}<div class="yo">{{#foto}}<img src="{{foto}}" alt="{{indicativo}}" width="96" height="96">{{/foto}}<p>{{sobre_mi}}</p></div>{{/sobre_mi}}
+    <div class="creditos">
+      <div><h3>{{nombre}}</h3><p><span id="version">Version {{version}}, {{fecha}}</span>. By {{indicativo}}.</p>
+        <p><a href="{{repo_firmware}}/releases">All versions</a></p></div>
+      <div><h3>Credits</h3><ul class="quien"><li><b>{{indicativo}}</b> makes {{nombre}}: the add-ons, the CPS with this look, and this page.</li><li><b>LU8HPA</b>, Pablo, made <a href="https://github.com/Pablog5395/OpenDMR">Peperina</a>, the version it starts from.</li><li><b>VA3BPF</b> / BG8AM, Junqiang Shi, made <a href="https://github.com/va3bpf/OpenDMR">OpenDMR</a>, the base of it all.</li></ul><p>{{indicativo}} maintains this project and is responsible for it. It is built on the work of VA3BPF and LU8HPA, with our thanks.</p></div>
+      <div><h3>Licence</h3><p>© 2026 Junqiang Shi, VA3BPF / BG8AM. Non-commercial use, no warranty: read the <a href="paquete/licencias/OpenDMR.txt">OpenDMR licence</a> and the <a href="paquete/licencias/OpenDMR-terceros.txt">third-party ones</a>. Trade names belong to their owners.</p></div>
+    </div>
+  </div>
+</footer>
+<script>
+const COMPLEMENTOS = /*COMPLEMENTOS*/[];
+</script>
+<script src="arma.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+name: Publicar la página
+
+# Arma la página con el último paquete y el último CPS, y la publica en GitHub Pages solo si cambió algo.
+# Mientras Pages no esté activado (Settings > Pages > Source: GitHub Actions), la arma pero no publica nada.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: pagina
+
+jobs:
+  armar:
+    # con el repositorio privado, la revisión de cada hora no gasta minutos
+    if: github.event_name != 'schedule' || !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      publicar: ${{ steps.cambio.outputs.publicar }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Ver si Pages está activado
+        id: pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if direccion=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq 'select(.build_type == "workflow") | .html_url'); then
+            echo "direccion=$direccion" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Armar la página
+        env:
+          DIRECCION: ${{ steps.pages.outputs.direccion }}
+        run: node construir.js
+      - name: Ver si cambió algo
+        id: cambio
+        if: steps.pages.outputs.direccion
+        env:
+          DIRECCION: ${{ steps.pages.outputs.direccion }}
+        run: |
+          publicada=$(curl -fsSL --max-time 30 "${DIRECCION%/}/sello.txt?$GITHUB_RUN_ID" || true)
+          if [ "$publicada" = "$(cat publico/sello.txt)" ]; then
+            echo "La página publicada ya es esta."
+          else
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.cambio.outputs.publicar
+        with:
+          path: publico
+
+  publicar:
+    needs: armar
+    if: needs.armar.outputs.publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: pages
