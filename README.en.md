@@ -27,4 +27,6 @@ With [Node.js](https://nodejs.org) 18 or later, `npm start` downloads the CPS an
 
 ## Licence
 
+Pascal is a separate project, based on OpenDMR. It is not made, endorsed or supported by OpenDMR.
+
 The firmware and the CPS come from OpenDMR (VA3BPF / BG8AM) and Peperina (LU8HPA): non-commercial use, keeping the credits and without using their authors' names to promote this version. The page must therefore carry no advertising and charge nothing. The fonts are free (`pagina/fuentes/LICENCIA.txt`).

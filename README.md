@@ -62,4 +62,6 @@ En tu Mac, `npm run actualizar` hace lo mismo.
 
 ## Licencia
 
-El firmware y el CPS son de OpenDMR (VA3BPF / BG8AM): uso no comercial, manteniendo los créditos y sin usar los nombres de sus autores para promocionar esta versión. Por eso la página no debe llevar publicidad ni cobrar. Las tipografías son libres (`pagina/fuentes/LICENCIA.txt`).
+Pascal es un proyecto aparte, basado en OpenDMR. OpenDMR no lo hizo, no lo avala ni le da soporte.
+
+El firmware y el CPS parten de OpenDMR (VA3BPF / BG8AM) y de Peperina (LU8HPA): uso no comercial, manteniendo los créditos y sin usar los nombres de sus autores para promocionar esta versión. Por eso la página no debe llevar publicidad ni cobrar. Las tipografías son libres (`pagina/fuentes/LICENCIA.txt`).
