@@ -16,12 +16,12 @@
   "rama": "complementos",
   "manual": "https://github.com/vargasmiguel/OpenDMR/blob/complementos/docs/manual-complementos/README.md",
   "descarga": "https://github.com/vargasmiguel/OpenDMR/releases/latest/download/OpenDMR-Complementos.zip",
-  "estado_version": "La versión que instala esta página todavía no se ha probado en un radio real. Las dos primeras sí funcionaron en uno, sin probar función por función.",
+  "estado_version": "El complemento Espectro se probó en un DM-32 real. Lo demás de esta versión no se ha probado función por función en un radio.",
   "en": {
     "por_que_el_nombre": "Named after Pascal, its author's Boston terrier.",
     "sobre_mi": "",
     "apoyo": "HJ6MVV belongs to ASOREC, the amateur radio association of Colombia's Eje Cafetero region, which supports this project.",
     "manual": "https://github.com/vargasmiguel/OpenDMR/blob/complementos/docs/manual-complementos/README.en.md",
-    "estado_version": "The version this page installs has not been tested on a real radio yet. The first two did work on one, without testing every feature."
+    "estado_version": "The Spectrum add-on was tested on a real DM-32. The rest of this version has not been tested feature by feature on a radio."
   }
 }
